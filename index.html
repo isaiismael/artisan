@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laravel Artisan Cheatsheet</title>
+    <meta name="description"
+        content="Landing page con todos los comandos Artisan de Laravel explicados y organizados." />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <a class="skip-link" href="#intro">Saltar al contenido</a>
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <div class="brand-group">
+                <a href="#top" class="brand" aria-label="Inicio">
+                    <span class="logo-circle">Art</span>
+                    <span class="brand-text">Laravel <strong>Artisan</strong></span>
+                </a>
+                <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+            <nav id="primary-nav" class="nav-wrapper" aria-label="Navegación principal" aria-hidden="true" tabindex="-1">
+                <ul class="nav">
+                    <li><a href="#intro">Inicio</a></li>
+                    <li><a href="#basicos">Básicos</a></li>
+                    <li><a href="#generadores">Generadores</a></li>
+                    <li><a href="#migraciones">Migraciones</a></li>
+                    <li><a href="#queues">Queues</a></li>
+                    <li><a href="#testing">Testing</a></li>
+                    <li><a href="#otros">Otros</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a tema claro" title="Cambiar tema" data-mode="dark">
+                    <span class="icon moon" aria-hidden="true">🌙</span>
+                    <span class="icon sun" aria-hidden="true">☀️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="nav-overlay" aria-hidden="true"></div>
+    <main>
+        <section id="intro" class="hero">
+            <div class="container">
+                <h2>Tu guía completa y rápida de Artisan</h2>
+                <p>Artisan es la interfaz de línea de comandos de Laravel que acelera el desarrollo con tareas
+                    repetitivas automatizadas y generadores de código. Usa esta landing como referencia rápida.</p>
+                <div class="search-box">
+                    <input id="search" type="text" placeholder="Filtra comandos (ej: make:model, migrate) ..." />
+                </div>
+                <p class="small muted">Escribe para filtrar por nombre, alias o descripción. 100% offline.</p>
+            </div>
+        </section>
+
+        <section class="content container" id="basicos">
+            <h3>Comandos Básicos</h3>
+            <div class="command-grid" data-category="basicos"></div>
+        </section>
+
+        <section class="content alt" id="generadores">
+            <div class="container">
+                <h3>Generadores (make:*)</h3>
+                <div class="command-grid" data-category="generadores"></div>
+            </div>
+        </section>
+
+        <section class="content" id="migraciones">
+            <div class="container">
+                <h3>Migraciones & Base de Datos</h3>
+                <div class="command-grid" data-category="migraciones"></div>
+            </div>
+        </section>
+
+        <section class="content alt" id="queues">
+            <div class="container">
+                <h3>Queues, Jobs & Eventos</h3>
+                <div class="command-grid" data-category="queues"></div>
+            </div>
+        </section>
+
+        <section class="content" id="testing">
+            <div class="container">
+                <h3>Testing</h3>
+                <div class="command-grid" data-category="testing"></div>
+            </div>
+        </section>
+
+        <section class="content alt" id="otros">
+            <div class="container">
+                <h3>Otros / Utilidades</h3>
+                <div class="command-grid" data-category="otros"></div>
+            </div>
+        </section>
+
+        <section class="content" id="faq">
+            <div class="container">
+                <h3>FAQ Rápido</h3>
+                <details>
+                    <summary>¿Cómo listar todos los comandos disponibles?</summary>
+                    <p>Usa <code>php artisan list</code>.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo ver la ayuda de un comando?</summary>
+                    <p><code>php artisan help nombre:comando</code></p>
+                </details>
+                <details>
+                    <summary>¿Cómo limpiar cachés?</summary>
+                    <p>Puedes usar <code>php artisan optimize:clear</code> para limpiar todas o comandos específicos
+                        como <code>config:clear</code>, <code>cache:clear</code>, <code>route:clear</code>,
+                        <code>view:clear</code>.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Referencia educativa independiente. Verifica versión exacta en tu proyecto. Laravel es una marca de
+                Taylor Otwell.</p>
+        </div>
+    </footer>
+    <script src="assets/js/commands.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        (function(){
+            const sh = document.querySelector('.site-header');
+            const btn = document.querySelector('.nav-toggle');
+            const wrap = document.querySelector('.nav-wrapper');
+            const overlay = document.querySelector('.nav-overlay');
+            const themeBtn = document.getElementById('themeToggle');
+            const STORAGE_KEY = 'artisanTheme';
+            let lastFocusBeforeMenu = null;
+
+            function onScroll(){
+                if(window.scrollY>12) sh.classList.add('scrolled'); else sh.classList.remove('scrolled');
+            }
+            window.addEventListener('scroll', onScroll, {passive:true});
+            onScroll();
+
+            function openMenu(){
+                lastFocusBeforeMenu = document.activeElement;
+                btn.setAttribute('aria-expanded','true');
+                wrap.classList.add('open');
+                overlay.classList.add('show');
+                document.body.classList.add('menu-open');
+                wrap.setAttribute('aria-hidden','false');
+                // Focus first link
+                const firstLink = wrap.querySelector('a');
+                if(firstLink) firstLink.focus();
+            }
+            function closeMenu(){
+                btn.setAttribute('aria-expanded','false');
+                wrap.classList.remove('open');
+                overlay.classList.remove('show');
+                document.body.classList.remove('menu-open');
+                wrap.setAttribute('aria-hidden','true');
+                if(lastFocusBeforeMenu) lastFocusBeforeMenu.focus();
+            }
+            if(btn){
+                btn.addEventListener('click', ()=>{
+                    const open = btn.getAttribute('aria-expanded')==='true';
+                    open ? closeMenu() : openMenu();
+                });
+            }
+            if(overlay){
+                overlay.addEventListener('click', closeMenu);
+            }
+            // Cerrar con ESC
+            document.addEventListener('keydown', e=>{
+                if(e.key==='Escape' && wrap.classList.contains('open')){
+                    closeMenu();
+                }
+            });
+            // Cerrar al navegar
+            wrap.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+
+            function applyTheme(mode){
+                document.body.setAttribute('data-theme', mode);
+                themeBtn.dataset.mode = mode;
+                const next = mode === 'dark' ? 'claro' : 'oscuro';
+                themeBtn.setAttribute('aria-label', 'Cambiar a tema ' + next);
+            }
+
+            function initTheme(){
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if(saved){
+                    applyTheme(saved);
+                } else {
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    applyTheme(prefersDark ? 'dark' : 'light');
+                }
+            }
+            initTheme();
+
+            themeBtn.addEventListener('click', ()=>{
+                const current = themeBtn.dataset.mode || 'dark';
+                const next = current === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                try{localStorage.setItem(STORAGE_KEY, next);}catch(e){}
+            });
+
+            // Ajustar padding-top dinámico para header fijo
+            function setHeaderHeight(){
+                const h = sh.offsetHeight;
+                document.documentElement.style.setProperty('--header-h', h + 'px');
+            }
+            window.addEventListener('resize', setHeaderHeight, {passive:true});
+            setHeaderHeight();
+        })();
+    </script>
+</body>
+
+</html>
